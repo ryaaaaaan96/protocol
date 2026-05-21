@@ -1,0 +1,10 @@
+[project]
+name = "protocolmanager"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "reflex>=0.9.2.post1",
+    "sqlmodel>=0.0.22",
+]

@@ -1,0 +1,89 @@
+{
+  "_说明": "基于用户设计的三表分离模型，point_entry 的 topic_id 指向 device_topic.id",
+
+  "topic_table": [
+    { "id": 1, "name": "dsp通用点表" },
+    { "id": 2, "name": "MCP通用点表" }
+  ],
+  "collect_table": [
+    { "id": 1, "name": "dsp通用点表" },
+    { "id": 2, "name": "MCP通用点表" }
+  ],
+  "transmit_table": [
+    { "id": 1, "name": "dsp1点表" },
+    { "id": 2, "name": "dsp2点表" },
+    { "id": 3, "name": "MCP通用点表" }
+  ],
+
+  "device_instance": [
+    { "id": 1, "name": "DSP1", "softid": 1, "topic_table_id": 1, "collect_table_id": 1, "transmit_table_id": 1 },
+    { "id": 2, "name": "DSP2", "softid": 2, "topic_table_id": 1, "collect_table_id": 1, "transmit_table_id": 2 },
+    { "id": 3, "name": "DSP3", "softid": 3, "topic_table_id": 1, "collect_table_id": 2, "transmit_table_id": 2 },
+    { "id": 4, "name": "MCP",  "softid": 1, "topic_table_id": 2, "collect_table_id": 2, "transmit_table_id": 3 }
+  ],
+
+  "device_topic": [
+    { "id": 1, "topic_table_id": 1, "topic_name": "quick data",  "topic_flag": 11, "prio": 1 },
+    { "id": 2, "topic_table_id": 1, "topic_name": "quick data2", "topic_flag": 12, "prio": 1 },
+    { "id": 3, "topic_table_id": 2, "topic_name": "quick data",  "topic_flag": 11, "prio": 1 },
+    { "id": 4, "topic_table_id": 2, "topic_name": "quick data2", "topic_flag": 12, "prio": 1 }
+  ],
+
+  "point_entry": [
+    { "id": 1, "topic_id": 1, "name": "data1", "offset": 0, "data_type": "U16", "add_flag": 1 },
+    { "id": 2, "topic_id": 1, "name": "data2", "offset": 2, "data_type": "U16", "add_flag": 1 },
+    { "id": 3, "topic_id": 2, "name": "data1", "offset": 0, "data_type": "U16", "add_flag": 1 },
+    { "id": 4, "topic_id": 3, "name": "data1", "offset": 0, "data_type": "U16", "add_flag": 1 },
+    { "id": 5, "topic_id": 3, "name": "data2", "offset": 2, "data_type": "U16", "add_flag": 1 },
+    { "id": 6, "topic_id": 4, "name": "data1", "offset": 0, "data_type": "U16", "add_flag": 1 }
+  ],
+
+  "collect_entry": [
+    {
+      "id": 1,
+      "collect_table_id": 1,
+      "point_entry_id": 1,
+      "protocol": "modbusRTU",
+      "enabled": 1
+    },
+    {
+      "id": 2,
+      "collect_table_id": 1,
+      "point_entry_id": 2,
+      "protocol": "modbusRTU",
+      "enabled": 1
+    },
+    {
+      "id": 3,
+      "collect_table_id": 2,
+      "point_entry_id": 4,
+      "protocol": "modbusRTU",
+      "enabled": 1
+    }
+  ],
+
+  "collect_modbus_rtu": [
+    { "collect_entry_id": 1, "slave_id": 1, "function_code": 3, "register_address": 40001, "poll_rate": 1000 },
+    { "collect_entry_id": 2, "slave_id": 1, "function_code": 3, "register_address": 40002, "poll_rate": 1000 },
+    { "collect_entry_id": 3, "slave_id": 2, "function_code": 3, "register_address": 40010, "poll_rate": 500 }
+  ],
+
+
+
+  "transmit_entry": [
+    { "id": 1, "transmit_table_id": 1, "point_entry_id": 1, "protocol": "mqtt", "enabled": 1 },
+    { "id": 2, "transmit_table_id": 2, "point_entry_id": 1, "protocol": "mqtt", "enabled": 1 },
+    { "id": 3, "transmit_table_id": 3, "point_entry_id": 4, "protocol": "kafka", "enabled": 1 }
+  ],
+
+  "transmit_mqtt": [
+    { "transmit_entry_id": 1, "topic": "/dsp1/temp", "qos": 1, "transform_scale": 0.1 },
+    { "transmit_entry_id": 2, "topic": "/dsp2/temp", "qos": 2, "transform_scale": 0.1 }
+  ],
+
+  "transmit_kafka": [
+    { "transmit_entry_id": 3, "topic": "mcp_data", "key": "data1" }
+  ]
+
+
+}
